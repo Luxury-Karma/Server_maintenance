@@ -1,0 +1,1 @@
+To use this script you need a discord server webhook inside of a file name "webhook.txt" in the same repository as the main. Once done every time the script is run it will verify if it has internet connectivity by pinging at 8.8.8.8. It also then verify if it can contact the router or not. 
