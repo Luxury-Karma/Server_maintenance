@@ -71,10 +71,26 @@ def verify_network_connection(
 
 
 def __get_ip() -> str:
+  """Return the home's public IPv4 address, bypassing the VPN."""
   try:
-    resp = requests.get("https://ipinfo.io/ip", timeout=10)
-    resp.raise_for_status()
-    return resp.text.strip()
+    result = subprocess.run(
+        [
+            "curl",
+            "-4",
+            "--interface",
+            "192.168.50.2",
+            "--fail",
+            "--silent",
+            "--show-error",
+            "--max-time",
+            "10",
+            "https://api.ipify.org",
+        ],
+        capture_output=True,
+        text=True,
+        check=True,
+    )
+    return result.stdout.strip()
   except Exception as e:
     exit(f"Error {e}, failed to fetch public IP")
 
